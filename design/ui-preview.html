@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>竞速引擎 · 界面设计稿</title>
+<style>
+  :root { --u: 2px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #05070a; color: #EEF3F8; min-height: 100vh;
+    font-family: "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: calc(24 * var(--u));
+  }
+  .mono { font-family: "Roboto Mono", Consolas, "Courier New", monospace; }
+  h1 { font-size: calc(9 * var(--u)); font-weight: 500; color: #A7B2C2; margin-bottom: calc(12 * var(--u)); }
+  .phone {
+    width: calc(360 * var(--u)); height: calc(800 * var(--u)); border-radius: calc(26 * var(--u));
+    overflow: auto; scrollbar-width: none; position: relative;
+    border: calc(1 * var(--u)) solid #273040;
+    background: linear-gradient(#0D1117, #0A0D12);
+  }
+  .phone::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle calc(340 * var(--u)) at 86% -12%, rgba(34, 211, 238, 0.20), transparent 70%),
+      radial-gradient(circle calc(340 * var(--u)) at -10% 42%, rgba(99, 102, 241, 0.12), transparent 70%);
+  }
+  .statusbar {
+    position: relative; height: calc(24 * var(--u)); display: flex; align-items: center; justify-content: space-between;
+    padding: 0 calc(16 * var(--u)); font-size: calc(6 * var(--u)); color: #EEF3F8; opacity: 0.9;
+  }
+  .page { position: relative; padding: calc(10 * var(--u)) calc(20 * var(--u)) calc(28 * var(--u)); }
+  .row { display: flex; align-items: center; }
+  .badge {
+    width: calc(60 * var(--u)); height: calc(60 * var(--u)); border-radius: calc(18 * var(--u));
+    flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .badge img { width: 100%; height: 100%; object-fit: contain; }
+  .titles { margin-left: calc(14 * var(--u)); flex: 1; min-width: 0; }
+  .title { font-size: calc(24 * var(--u)); font-weight: 700; line-height: 1.2; }
+  .subtitle { font-size: calc(13 * var(--u)); color: #A7B2C2; margin-top: calc(4 * var(--u)); }
+  .section { margin-top: calc(32 * var(--u)); display: flex; align-items: flex-end; justify-content: space-between; }
+  .section .name { font-size: calc(13 * var(--u)); font-weight: 500; color: #A7B2C2; letter-spacing: 0.08em; }
+  .section .hint { font-size: calc(12 * var(--u)); color: #7C8797; }
+  .card {
+    margin-top: calc(14 * var(--u)); border-radius: calc(22 * var(--u)); background: #151B24;
+    border: calc(1 * var(--u)) solid #273040; padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
+  }
+  .card + .card { margin-top: calc(12 * var(--u)); }
+  .card.true { background: #0F1D18; border-color: #24503A; }
+  .card.false { background: #1F1519; border-color: #5A2A36; }
+  .card .dot { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; margin-right: calc(12 * var(--u)); }
+  .card .value { font-size: calc(28 * var(--u)); font-weight: 700; }
+  .card .key { font-size: calc(12 * var(--u)); color: #A7B2C2; letter-spacing: 0.03em; margin-top: calc(10 * var(--u)); }
+  .true .dot { background: #4ADE80; } .true .value { color: #4ADE80; }
+  .false .dot { background: #FB7185; } .false .value { color: #FB7185; }
+  .button {
+    margin-top: calc(14 * var(--u)); height: calc(52 * var(--u)); border-radius: calc(16 * var(--u));
+    background: linear-gradient(#67E8F9, #22D3EE); color: #052531;
+    display: flex; align-items: center; justify-content: center; font-size: calc(16 * var(--u)); font-weight: 500;
+  }
+  .steps.card { padding: calc(20 * var(--u)); }
+  .step { display: flex; align-items: center; }
+  .step + .step { margin-top: calc(18 * var(--u)); }
+  .num {
+    width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: calc(14 * var(--u)); flex: none;
+    background: #0B2440; border: calc(1 * var(--u)) solid #1E5A8C; color: #22D3EE;
+    font-size: calc(14 * var(--u)); font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .step .text { margin-left: calc(14 * var(--u)); flex: 1; }
+  .step h3 { font-size: calc(15 * var(--u)); font-weight: 500; }
+  .step p { font-size: calc(13 * var(--u)); color: #A7B2C2; line-height: 1.5; margin-top: calc(3 * var(--u)); }
+  .module-card { margin-top: calc(20 * var(--u)); padding: calc(20 * var(--u)); }
+  .module-card .row { justify-content: space-between; gap: calc(8 * var(--u)); }
+  .module-name { color: #EEF3F8; font-size: calc(15 * var(--u)); font-weight: 500; }
+  .module-state { color: #4ADE80; font-size: calc(14 * var(--u)); font-weight: 500; }
+  .module-state::before { content: ''; display: inline-block; width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: #4ADE80; margin-right: calc(7 * var(--u)); }
+  .module-detail { margin-top: calc(8 * var(--u)); font-size: calc(12 * var(--u)); color: #A7B2C2; }
+  .legend { display: flex; gap: calc(8 * var(--u)); margin-top: calc(16 * var(--u)); font-size: calc(6.5 * var(--u)); color: #7C8797; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .chip { padding: calc(2 * var(--u)) calc(7 * var(--u)); border-radius: 999px; border: 1px solid #273040; background: #151B24; color: #A7B2C2; }
+  .chip.ok { color: #4ADE80; } .chip.bad { color: #FB7185; } .chip.warn { color: #FBBF24; }
+</style>
+</head>
+<body>
+  <h1>界面设计稿 · 360dp 宽 · 深色主题</h1>
+  <div class="phone">
+    <div class="statusbar"><span>12:00</span><span>5G ▮ ▮</span></div>
+    <div class="page">
+
+      <div class="row" style="margin-top: calc(4 * var(--u));">
+        <div class="badge">
+          <img src="../app/src/main/res/mipmap-xxxhdpi/ic_launcher_art.png" alt="竞速引擎">
+        </div>
+        <div class="titles">
+          <div class="title">竞速引擎</div>
+          <div class="subtitle">GameRush · v1.0.0</div>
+        </div>
+      </div>
+
+      <div class="card true module-card">
+        <div class="row"><span class="module-name">LSPosed 模块状态</span><span class="module-state">已启用</span></div>
+        <p class="module-detail">已检测到模块加载到当前应用。</p>
+      </div>
+      <div class="section" style="margin-top: calc(28 * var(--u));"><span class="name">加速启动属性</span></div>
+
+      <div class="card true">
+        <div class="row"><span class="dot"></span><span class="value mono">true</span></div>
+        <div class="key mono">debug.game.video.support</div>
+      </div>
+      <div class="card false">
+        <div class="row"><span class="dot"></span><span class="value mono">false</span></div>
+        <div class="key mono">debug.game.video.speed</div>
+      </div>
+      <div class="button">刷新属性</div>
+
+      <div class="section"><span class="name">使用步骤</span></div>
+      <div class="card steps">
+        <div class="step"><div class="num">1</div><div class="text"><h3>启用模块</h3><p>在 LSPosed 的模块列表中启用「竞速引擎」。</p></div></div>
+        <div class="step"><div class="num">2</div><div class="text"><h3>选择作用域</h3><p>勾选「手机管家/安全中心」<br>(com.miui.securitycenter)。</p></div></div>
+        <div class="step"><div class="num">3</div><div class="text"><h3>重启手机</h3><p>重启后打开游戏助手，检查是否生效。</p></div></div>
+      </div>
+
+    </div>
+  </div>
+  <div class="legend">
+    属性卡片状态：
+    <span class="chip mono ok">true</span>
+    <span class="chip mono bad">false</span>
+    <span class="chip">（空）</span>
+    <span class="chip warn">读取超时</span>
+    <span class="chip warn">读取失败</span>
+    <span class="chip">… 查询中</span>
+  </div>
+</body>
+</html>

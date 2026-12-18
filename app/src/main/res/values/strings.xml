@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">竞速引擎</string>
+    <string name="module_desc">仅处理 debug.game.video.support 和 debug.game.video.speed，按 LSPosed 作用域生效。</string>
+    <string-array name="module_scope">
+        <item>com.miui.securitycenter</item>
+    </string-array>
+
+    <string name="hero_subtitle">GameRush · v%1$s</string>
+    <string name="hero_subtitle_fallback">GameRush</string>
+
+    <string name="module_status">LSPosed 模块状态</string>
+    <string name="module_enabled">已启用</string>
+    <string name="module_not_detected">未检测到启用</string>
+    <string name="module_loaded_detail">已检测到模块加载到当前应用。</string>
+    <string name="module_missing_detail">启用模块并选择作用域后，重启手机或重新启动应用。</string>
+
+    <string name="section_state">加速启动属性</string>
+    <string name="state_loading">…</string>
+    <string name="state_true">true</string>
+    <string name="state_false">false</string>
+    <string name="state_empty">（空）</string>
+    <string name="state_timeout">读取超时</string>
+    <string name="state_error">读取失败</string>
+    <string name="refresh">刷新属性</string>
+    <string name="refreshing">正在查询…</string>
+
+    <string name="section_steps">使用步骤</string>
+    <string name="step1_title">启用模块</string>
+    <string name="step1_desc">在 LSPosed 的模块列表中启用「竞速引擎」。</string>
+    <string name="step2_title">选择作用域</string>
+    <string name="step2_desc">勾选「手机管家/安全中心」\n(com.miui.securitycenter)。</string>
+    <string name="step3_title">重启手机</string>
+    <string name="step3_desc">重启后打开游戏助手，检查是否生效。</string>
+</resources>
